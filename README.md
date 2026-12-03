@@ -73,3 +73,9 @@ docker compose exec -T db psql -U postgres -d app -c 'SELECT id, applicant_id, i
 `python3 verify.py` выполняет полный сценарий в отдельном Compose-проекте. Проверка записывает исходный вывод команд и HTTP-ответов в `evidence/`. По завершении удаляются только её собственные контейнеры, сеть и тестовый том. На GitHub тот же сценарий запускает workflow **Verify Docker Compose**. Его материалы доступны в артефакте `kt4-evidence` на странице запуска в Actions.
 
 Локальная проверка JAR с PostgreSQL 16.16 подтвердила все CRUD-маршруты, ответы `400` и `404` и сохранение записи после перезапуска API и базы. [Протокол локальной проверки](evidence/local-postgresql.txt).
+
+## Результаты Docker Compose
+
+[Проверка GitHub Actions №2](https://github.com/magulya077/devops-kt4/actions/runs/47086979212) завершилась успешно. Сервис `api` запустился на порту 8080, PostgreSQL получил статус `healthy`. Проверка подтвердила все операции CRUD, HTTP 204 после удаления и сохранение обновлённой записи после `docker compose down` и `docker compose up -d`.
+
+[Изображения с выводом проверки](screenshots/README.md) · [Исходные журналы](evidence/)
