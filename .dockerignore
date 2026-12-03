@@ -1,0 +1,7 @@
+.env
+.git
+target/
+.github/
+evidence/
+screenshots/
+__pycache__/
