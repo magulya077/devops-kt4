@@ -58,7 +58,7 @@ def wait_for_health():
             health, trace = request("GET", "/health", 200)
             if health == {"status": "ok"}:
                 return trace
-        except (URLError, TimeoutError, RuntimeError):
+        except (URLError, ConnectionError, TimeoutError, RuntimeError):
             pass
         time.sleep(2)
     raise RuntimeError("API did not become ready")
