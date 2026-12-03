@@ -1,0 +1,33 @@
+name: Verify Docker Compose
+
+on:
+  push:
+    paths-ignore:
+      - 'README.md'
+      - 'evidence/**'
+      - 'screenshots/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Docker Compose, CRUD and volume checks
+        run: python3 verify.py
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kt4-evidence
+          path: |
+            evidence/00-docker.txt
+            evidence/01-ps.txt
+            evidence/02-crud.txt
+            evidence/03-restart.txt
+            evidence/04-logs.txt
+          if-no-files-found: warn
