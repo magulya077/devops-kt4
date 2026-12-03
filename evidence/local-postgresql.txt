@@ -1,0 +1,66 @@
+Local integration check with PostgreSQL 16.16 and the Maven-built API JAR
+waiting for server to start.... done
+server started
+GET /health
+HTTP 200
+{"status":"ok"}
+
+POST /lost-items
+HTTP 400
+{"timestamp":"2026-12-03T10:15:59.677+00:00","status":400,"error":"Bad Request","path":"/lost-items"}
+
+POST /lost-items
+HTTP 201
+{"id":1,"applicant_id":1,"item":"Ключи","place":"Библиотека","days_ago":2,"found":false}
+
+POST /lost-items
+HTTP 201
+{"id":2,"applicant_id":1,"item":"Зонт","place":"Библиотека","days_ago":2,"found":false}
+
+GET /lost-items
+HTTP 200
+[{"id":1,"applicant_id":1,"item":"Ключи","place":"Библиотека","days_ago":2,"found":false},{"id":2,"applicant_id":1,"item":"Зонт","place":"Библиотека","days_ago":2,"found":false}]
+
+GET /lost-items/1
+HTTP 200
+{"id":1,"applicant_id":1,"item":"Ключи","place":"Библиотека","days_ago":2,"found":false}
+
+PUT /lost-items/1
+HTTP 200
+{"id":1,"applicant_id":1,"item":"Ключи","place":"Библиотека","days_ago":2,"found":true}
+
+DELETE /lost-items/2
+HTTP 204
+
+GET /lost-items/2
+HTTP 404
+{"timestamp":"2026-12-03T10:15:59.900+00:00","status":404,"error":"Not Found","path":"/lost-items/2"}
+
+PUT /lost-items/2
+HTTP 404
+{"timestamp":"2026-12-03T10:15:59.933+00:00","status":404,"error":"Not Found","path":"/lost-items/2"}
+
+DELETE /lost-items/2
+HTTP 404
+{"timestamp":"2026-12-03T10:15:59.965+00:00","status":404,"error":"Not Found","path":"/lost-items/2"}
+
+GET /lost-items
+HTTP 200
+[{"id":1,"applicant_id":1,"item":"Ключи","place":"Библиотека","days_ago":2,"found":true}]
+
+Restarting local API and PostgreSQL with the original data directory.
+waiting for server to shut down.... done
+server stopped
+waiting for server to start.... done
+server started
+GET /health
+HTTP 200
+{"status":"ok"}
+
+GET /lost-items
+HTTP 200
+[{"id":1,"applicant_id":1,"item":"Ключи","place":"Библиотека","days_ago":2,"found":true}]
+
+PASS: health, all CRUD routes, error responses, and persistence after local restart.
+waiting for server to shut down.... done
+server stopped
