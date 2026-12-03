@@ -1,0 +1,41 @@
+$ docker compose -p devops-kt4-check-2b7c9b6b down
+ Container devops-kt4-check-2b7c9b6b-api-1 Stopping 
+ Container devops-kt4-check-2b7c9b6b-api-1 Stopped 
+ Container devops-kt4-check-2b7c9b6b-api-1 Removing 
+ Container devops-kt4-check-2b7c9b6b-api-1 Removed 
+ Container devops-kt4-check-2b7c9b6b-db-1 Stopping 
+ Container devops-kt4-check-2b7c9b6b-db-1 Stopped 
+ Container devops-kt4-check-2b7c9b6b-db-1 Removing 
+ Container devops-kt4-check-2b7c9b6b-db-1 Removed 
+ Network devops-kt4-check-2b7c9b6b_backend Removing 
+ Network devops-kt4-check-2b7c9b6b_backend Removed 
+$ docker compose -p devops-kt4-check-2b7c9b6b ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker volume ls --filter name=devops-kt4-check-2b7c9b6b_db_data
+DRIVER    VOLUME NAME
+local     devops-kt4-check-2b7c9b6b_db_data
+$ docker compose -p devops-kt4-check-2b7c9b6b up -d
+ Network devops-kt4-check-2b7c9b6b_backend Creating 
+ Network devops-kt4-check-2b7c9b6b_backend Created 
+ Container devops-kt4-check-2b7c9b6b-db-1 Creating 
+ Container devops-kt4-check-2b7c9b6b-db-1 Created 
+ Container devops-kt4-check-2b7c9b6b-api-1 Creating 
+ Container devops-kt4-check-2b7c9b6b-api-1 Created 
+ Container devops-kt4-check-2b7c9b6b-db-1 Starting 
+ Container devops-kt4-check-2b7c9b6b-db-1 Started 
+ Container devops-kt4-check-2b7c9b6b-db-1 Waiting 
+ Container devops-kt4-check-2b7c9b6b-db-1 Healthy 
+ Container devops-kt4-check-2b7c9b6b-api-1 Starting 
+ Container devops-kt4-check-2b7c9b6b-api-1 Started 
+GET /health
+HTTP 200
+{"status":"ok"}
+GET /lost-items
+HTTP 200
+[{"id":1,"applicant_id":1,"item":"Ключи","place":"Библиотека","days_ago":2,"found":true}]
+$ docker compose -p devops-kt4-check-2b7c9b6b exec -T db psql -U postgres -d app -c "SELECT id, applicant_id, item, place, days_ago, found FROM lost_items ORDER BY id;"
+ id | applicant_id | item  |   place    | days_ago | found 
+----+--------------+-------+------------+----------+-------
+  1 |            1 | Ключи | Библиотека |        2 | t
+(1 row)
+

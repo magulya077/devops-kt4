@@ -1,0 +1,4 @@
+$ docker compose -p devops-kt4-check-2b7c9b6b ps
+NAME                              IMAGE                           COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+devops-kt4-check-2b7c9b6b-api-1   devops-kt4-check-2b7c9b6b-api   "java -jar app.jar"      api       8 seconds ago   Up 2 seconds             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+devops-kt4-check-2b7c9b6b-db-1    postgres:16                     "docker-entrypoint.s…"   db        9 seconds ago   Up 7 seconds (healthy)   5432/tcp
